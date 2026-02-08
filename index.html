@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mega Canyon Runner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="container"></div>
+
+<div id="ui">
+  <div>Score: <span id="score">0</span> &nbsp; <span class="small">Best: <span id="best">0</span></span></div>
+  <div style="margin-top:8px" class="small">Resources: <span id="crystals">0</span> crystals · <span id="shards">0</span> shards</div>
+  <div id="character-select" style="margin-top:8px"></div>
+</div>
+
+<div id="hud-right">
+  <div><span id="speed">Speed: 1.00x</span></div>
+  <div style="margin-top:8px"><button id="pause" class="button">Pause</button><button id="reset" class="button">Reset</button></div>
+</div>
+
+<div id="controls-legend">Arrows / WASD — move · Space / Swipe ↑ — jump · Swipe ↓ — slide · Hold forward — boost</div>
+<div id="message"></div>
+<div id="download-note">Сохранение: автоматическое в localStorage</div>
+
+<!-- Three.js ESM from CDN -->
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+window.THREE = THREE; // expose for modules that expect global (optional)
+import { Game } from './js/main.js';
+const game = new Game({ THREE });
+game.start();
+</script>
+</body>
+</html>
